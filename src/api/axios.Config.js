@@ -1,17 +1,24 @@
 import axios from 'axios';
 
+const baseURL = import.meta.env.VITE_API_URL;
+
+if (!baseURL) {
+    console.warn('[NicaTek] VITE_API_URL no esta definida en este build.');
+}
+
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL,
+    baseURL,
     headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
+        'ngrok-skip-browser-warning': 'true',
     },
 });
 
 /**
- * Callback que AuthContext registra para limpiar la sesion cuando la API
- * responde 401. El interceptor vive fuera del arbol de React, por eso no
- * puede usar hooks directamente.
+- Callback que AuthContext registra para limpiar la sesion cuando la API
+- responde 401. El interceptor vive fuera del arbol de React, por eso no
+- puede usar hooks directamente.
  */
 let onSesionExpirada = null;
 export const setOnSesionExpirada = (fn) => { onSesionExpirada = fn; };
@@ -44,11 +51,13 @@ api.interceptors.response.use(
         // pantalla fallaba con un toast y no habia forma de volver al
         // login sin borrar el sessionStorage a mano.
         if (status === 401) {
-            const enLogin = window.location.pathname.startsWith('/login');
+            const enLogin =
+                window.location.hash.startsWith('#/login') ||
+                window.location.pathname.startsWith('/login');
             if (!enLogin) {
                 onSesionExpirada?.();
                 // replace y no href: no deja la pagina vencida en el historial.
-                window.location.replace('/login?expirada=1');
+                window.location.replace('#/login?expirada=1');
             }
         }
 
@@ -66,9 +75,9 @@ api.interceptors.response.use(
 );
 
 /**
- * Extrae el mensaje legible de un error de axios.
- * La API responde { exito, mensaje, trazaId }; los formatos viejos usaban
- * `msj`, y ModelState devuelve { errors: { Campo: [...] } }.
+- Extrae el mensaje legible de un error de axios.
+- La API responde { exito, mensaje, trazaId }; los formatos viejos usaban
+- `msj`, y ModelState devuelve { errors: { Campo: [...] } }.
  */
 export const mensajeDeError = (error, porDefecto = 'Ocurrio un error inesperado.') => {
     const d = error?.response?.data;

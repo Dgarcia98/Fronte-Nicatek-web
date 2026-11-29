@@ -1,61 +1,61 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import DashboardLayout from './layouts/DashboardLayout';
 import Login from './pages/Login';
 
 /**
- * Rutas con carga diferida.
+- Rutas con carga diferida.
  *
- * Antes las 36 paginas se importaban de forma estatica: el usuario
- * descargaba el modulo de ventas, compras, bodega y usuarios (incluido
- * Chart.js) solo para ver la pantalla de login. Ahora cada pantalla llega
- * cuando se visita.
+- Antes las 36 paginas se importaban de forma estatica: el usuario
+- descargaba el modulo de ventas, compras, bodega y usuarios (incluido
+- Chart.js) solo para ver la pantalla de login. Ahora cada pantalla llega
+- cuando se visita.
  *
- * Login y DashboardLayout quedan estaticos a proposito: son lo primero
- * que se ve y diferirlos solo agregaria un parpadeo.
+- Login y DashboardLayout quedan estaticos a proposito: son lo primero
+- que se ve y diferirlos solo agregaria un parpadeo.
  */
-const LogoutScreen            = lazy(() => import('./pages/LogoutScreen'));
-const Overview                = lazy(() => import('./pages/Overview'));
+const LogoutScreen              = lazy(() => import('./pages/LogoutScreen'));
+const Overview                  = lazy(() => import('./pages/Overview'));
 
-const Productos               = lazy(() => import('./pages/Productos/Productos.jsx'));
+const Productos                 = lazy(() => import('./pages/Productos/Productos.jsx'));
 const FormularioAgregarProducto = lazy(() => import('./pages/Productos/FormularioAgregarProducto.jsx'));
-const EditarProducto          = lazy(() => import('./pages/Productos/EditarProducto.jsx'));
-const Marcas                  = lazy(() => import('./pages/Marcas/Marcas'));
+const EditarProducto            = lazy(() => import('./pages/Productos/EditarProducto.jsx'));
+const Marcas                    = lazy(() => import('./pages/Marcas/Marcas'));
 
-const Categorias              = lazy(() => import('./pages/Categorias/Categorias'));
-const AgregarCategoria        = lazy(() => import('./pages/Categorias/AgregarCategoria'));
-const EditarCategoria         = lazy(() => import('./pages/Categorias/EditarCategoria'));
+const Categorias                = lazy(() => import('./pages/Categorias/Categorias'));
+const AgregarCategoria          = lazy(() => import('./pages/Categorias/AgregarCategoria'));
+const EditarCategoria           = lazy(() => import('./pages/Categorias/EditarCategoria'));
 
-const Compras                 = lazy(() => import('./pages/Compras/Compras'));
-const ResumenCompra           = lazy(() => import('./pages/Compras/ResumenCompra'));
-const EditarCompra            = lazy(() => import('./pages/Compras/EditarCompra'));
+const Compras                   = lazy(() => import('./pages/Compras/Compras'));
+const ResumenCompra             = lazy(() => import('./pages/Compras/ResumenCompra'));
+const EditarCompra              = lazy(() => import('./pages/Compras/EditarCompra'));
 
-const Ventas                  = lazy(() => import('./pages/Ventas/Ventas'));
-const ResumenVenta            = lazy(() => import('./pages/Ventas/ResumenVenta'));
-const EditarVenta             = lazy(() => import('./pages/Ventas/EditarVenta'));
+const Ventas                    = lazy(() => import('./pages/Ventas/Ventas'));
+const ResumenVenta              = lazy(() => import('./pages/Ventas/ResumenVenta'));
+const EditarVenta               = lazy(() => import('./pages/Ventas/EditarVenta'));
 
-const Bodega                  = lazy(() => import('./pages/Bodega/Bodega'));
-const BodegaDetalle           = lazy(() => import('./pages/Bodega/BodegaDetalle'));
+const Bodega                    = lazy(() => import('./pages/Bodega/Bodega'));
+const BodegaDetalle             = lazy(() => import('./pages/Bodega/BodegaDetalle'));
 
-const Admins                  = lazy(() => import('./pages/usuarios/Admins'));
-const CrearUsuario            = lazy(() => import('./pages/usuarios/CrearUsuario'));
-const CrearEmpleado           = lazy(() => import('./pages/usuarios/CrearEmpleado'));
-const VistaResumenUsuario     = lazy(() => import('./pages/usuarios/VistaResumenUsuario'));
-const VistaResumenEmpleado    = lazy(() => import('./pages/usuarios/VistaResumenEmpleado'));
+const Admins                    = lazy(() => import('./pages/usuarios/Admins'));
+const CrearUsuario              = lazy(() => import('./pages/usuarios/CrearUsuario'));
+const CrearEmpleado             = lazy(() => import('./pages/usuarios/CrearEmpleado'));
+const VistaResumenUsuario       = lazy(() => import('./pages/usuarios/VistaResumenUsuario'));
+const VistaResumenEmpleado      = lazy(() => import('./pages/usuarios/VistaResumenEmpleado'));
 
-const Clientes                = lazy(() => import('./pages/usuarios/Clientes'));
-const CrearCliente            = lazy(() => import('./pages/Clientes/CrearCliente'));
-const VistaResumenCliente     = lazy(() => import('./pages/Clientes/VistaResumenCliente'));
+const Clientes                  = lazy(() => import('./pages/usuarios/Clientes'));
+const CrearCliente              = lazy(() => import('./pages/Clientes/CrearCliente'));
+const VistaResumenCliente       = lazy(() => import('./pages/Clientes/VistaResumenCliente'));
 
-const Proveedores             = lazy(() => import('./pages/usuarios/Proveedores'));
-const CrearProveedor          = lazy(() => import('./pages/proveedores/CrearProveedor'));
-const VistaResumenProveedor   = lazy(() => import('./pages/proveedores/VistaResumenProveedor'));
+const Proveedores               = lazy(() => import('./pages/usuarios/Proveedores'));
+const CrearProveedor            = lazy(() => import('./pages/proveedores/CrearProveedor'));
+const VistaResumenProveedor     = lazy(() => import('./pages/proveedores/VistaResumenProveedor'));
 
-const Personas                = lazy(() => import('./pages/usuarios/Personas.jsx'));
-const CrearPersona            = lazy(() => import('./pages/personas/CrearPersona'));
-const VistaResumenPersona     = lazy(() => import('./pages/personas/VistaResumenPersona'));
+const Personas                  = lazy(() => import('./pages/usuarios/Personas.jsx'));
+const CrearPersona              = lazy(() => import('./pages/personas/CrearPersona'));
+const VistaResumenPersona       = lazy(() => import('./pages/personas/VistaResumenPersona'));
 
 const PantallaCarga = () => (
     <div className="flex h-screen items-center justify-center bg-gray-100 dark:bg-gray-900">
@@ -68,8 +68,8 @@ const PantallaCarga = () => (
 );
 
 /**
- * Bloquea el acceso a las rutas del panel sin sesion.
- * `state.desde` deja volver a la pagina pedida despues de autenticarse.
+- Bloquea el acceso a las rutas del panel sin sesion.
+- `state.desde` deja volver a la pagina pedida despues de autenticarse.
  */
 const RutaProtegida = ({ children }) => {
     const { estaAutenticado } = useAuth();
@@ -158,7 +158,7 @@ const Rutas = () => {
 };
 
 const App = () => (
-    <BrowserRouter>
+    <HashRouter>
         <AuthProvider>
             <Rutas />
             <Toaster
@@ -169,7 +169,7 @@ const App = () => (
                 }}
             />
         </AuthProvider>
-    </BrowserRouter>
+    </HashRouter>
 );
 
 export default App;
